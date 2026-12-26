@@ -1,0 +1,42 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Artist studio avatars, covers, portfolios & artwork photos
+    match /artists/{artistId}/{allFiles=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == artistId && isValidImageUpload();
+    }
+
+    // Commission reference, progress & final photos scoped by participant folder
+    match /commissions/{clientId}/{artistId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == clientId || request.auth.uid == artistId);
+      allow write: if isSignedIn() && (request.auth.uid == clientId || request.auth.uid == artistId) && isValidImageUpload();
+    }
+
+    // Order chat image sharing
+    match /chats/{clientId}/{artistId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == clientId || request.auth.uid == artistId);
+      allow write: if isSignedIn() && (request.auth.uid == clientId || request.auth.uid == artistId) && isValidImageUpload();
+    }
+
+    // Shipping receipts
+    match /shipping/{clientId}/{artistId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == clientId || request.auth.uid == artistId);
+      allow write: if isSignedIn() && request.auth.uid == artistId && isValidImageUpload();
+    }
+  }
+}

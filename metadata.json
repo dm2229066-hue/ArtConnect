@@ -1,0 +1,6 @@
+{
+  "name": "ArtConnect",
+  "description": "Two-sided marketplace connecting artists and clients for original physical artwork and custom commissions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

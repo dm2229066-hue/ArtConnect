@@ -1,0 +1,446 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Core authenticated user account with role selection (CLIENT or ARTIST). Admin role is strictly server-controlled.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["CLIENT", "ARTIST"] },
+        "suspended": { "type": "boolean" },
+        "fcmToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "role", "suspended", "createdAt", "updatedAt"]
+    },
+    "Artist": {
+      "title": "Artist",
+      "description": "Public artist studio profile and portfolio metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studioName": { "type": "string" },
+        "bio": { "type": "string" },
+        "location": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "categories": { "type": "array" },
+        "availableForCommission": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "completedOrdersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studioName", "bio", "location", "categories", "availableForCommission", "verified", "suspended", "ratingAvg", "reviewCount", "completedOrdersCount", "createdAt", "updatedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Private collector preferences and contact profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "createdAt", "updatedAt"]
+    },
+    "Artwork": {
+      "title": "Artwork",
+      "description": "Physical original artwork listed for sale in the marketplace (one-of-a-kind or limited physical stock).",
+      "type": "object",
+      "properties": {
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "artistLocation": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "medium": { "type": "string" },
+        "dimensions": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "shippingFeeInr": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "status": { "type": "string", "enum": ["AVAILABLE", "SOLD", "OUT_OF_STOCK", "HIDDEN"] },
+        "processingDays": { "type": "integer" },
+        "shippingInfo": { "type": "string" },
+        "imageUrls": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["artistId", "artistName", "title", "description", "category", "medium", "dimensions", "priceInr", "shippingFeeInr", "stock", "status", "processingDays", "imageUrls", "featured", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Marketplace art categories managed by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sortOrder", "active", "createdAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Curated showcase image uploaded by an artist for their portfolio.",
+      "type": "object",
+      "properties": {
+        "artistId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "notes": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["artistId", "title", "category", "imageUrl", "visible", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Client saved artwork entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "artworkId": { "type": "string" },
+        "title": { "type": "string" },
+        "artistName": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "artworkId", "title", "artistName", "priceInr", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Physical artwork item in a client shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "artworkId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "title": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "shippingFeeInr": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "artworkId", "artistId", "artistName", "title", "priceInr", "shippingFeeInr", "quantity", "createdAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Private physical courier delivery address belonging to a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "houseNumber": { "type": "string" },
+        "streetArea": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "instructions": { "type": "string" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "mobile", "houseNumber", "streetArea", "city", "state", "pinCode", "defaultAddress", "createdAt", "updatedAt"]
+    },
+    "CommissionRequest": {
+      "title": "CommissionRequest",
+      "description": "Custom physical artwork commission workflow between client and artist.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "category": { "type": "string" },
+        "style": { "type": "string" },
+        "size": { "type": "string" },
+        "requirements": { "type": "string" },
+        "referenceImageUrls": { "type": "array" },
+        "progressImageUrls": { "type": "array" },
+        "finalImageUrls": { "type": "array" },
+        "budgetInr": { "type": "integer" },
+        "proposedPriceInr": { "type": "integer" },
+        "shippingFeeInr": { "type": "integer" },
+        "expectedDeliveryDate": { "type": "string" },
+        "revisionPolicy": { "type": "string" },
+        "revisionsUsed": { "type": "integer" },
+        "maxRevisions": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "PAYMENT_PENDING", "IN_PROGRESS", "ARTWORK_SUBMITTED", "REVISION_REQUESTED", "APPROVED", "SHIPPING", "DELIVERED", "COMPLETED", "CANCELLED", "DISPUTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "artistId", "artistName", "category", "style", "size", "requirements", "budgetInr", "expectedDeliveryDate", "revisionPolicy", "revisionsUsed", "maxRevisions", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Marketplace or commission order with transparent 10% commission breakdown on eligible subtotal only.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "orderType": { "type": "string", "enum": ["MARKETPLACE", "COMMISSION"] },
+        "artworkId": { "type": "string" },
+        "commissionRequestId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtotalInr": { "type": "integer" },
+        "shippingFeeInr": { "type": "integer" },
+        "taxInr": { "type": "integer" },
+        "discountInr": { "type": "integer" },
+        "totalInr": { "type": "integer" },
+        "platformCommissionRatePct": { "type": "integer" },
+        "platformCommissionInr": { "type": "integer" },
+        "artistShareInr": { "type": "integer" },
+        "couponCode": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "VERIFIED", "FAILED", "REFUNDED"] },
+        "status": { "type": "string", "enum": ["PENDING", "PAYMENT_PENDING", "ACCEPTED", "IN_PROGRESS", "ARTWORK_SUBMITTED", "REVISION_REQUESTED", "APPROVED", "SHIPPING", "DELIVERED", "COMPLETED", "CANCELLED", "DISPUTED"] },
+        "shippingAddressSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "artistId", "artistName", "orderType", "title", "subtotalInr", "shippingFeeInr", "taxInr", "discountInr", "totalInr", "platformCommissionRatePct", "platformCommissionInr", "artistShareInr", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artworkId": { "type": "string" },
+        "title": { "type": "string" },
+        "unitPriceInr": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "clientId", "artistId", "title", "unitPriceInr", "quantity", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Order- or commission-specific private chat message strictly scoped to client and artist.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "clientId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "senderId", "senderName", "clientId", "artistId", "memberUids", "text", "readBy", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Server-verified Razorpay payment record (read-only to clients).",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "razorpayOrderId": { "type": "string" },
+        "razorpayPaymentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["CREATED", "VERIFIED", "FAILED", "REFUNDED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "clientId", "artistId", "amountInr", "status", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Immutable financial ledger record written exclusively by server Cloud Functions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "type": { "type": "string", "enum": ["PAYMENT", "COMMISSION", "ARTIST_CREDIT", "REFUND", "PAYOUT"] },
+        "amountInr": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amountInr", "createdAt"]
+    },
+    "Shipping": {
+      "title": "Shipping",
+      "description": "Physical courier shipment metadata and tracking details.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "pickupAddress": { "type": "string" },
+        "packageWeightKg": { "type": "number" },
+        "packageDimensionsCm": { "type": "string" },
+        "courierCompany": { "type": "string" },
+        "trackingId": { "type": "string" },
+        "trackingUrl": { "type": "string" },
+        "dispatchDate": { "type": "string" },
+        "receiptUrl": { "type": "string" },
+        "providerMode": { "type": "string", "enum": ["MANUAL_WORKFLOW", "SHIPROCKET_API"] },
+        "status": { "type": "string", "enum": ["SHIPPING_PENDING", "READY_FOR_PICKUP", "DISPATCHED", "IN_TRANSIT", "OUT_FOR_DELIVERY", "DELIVERED", "DELIVERY_FAILED", "RETURNED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "clientId", "artistId", "providerMode", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified-purchase rating and review for a completed order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "artistId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "verifiedPurchase": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "clientId", "clientName", "artistId", "rating", "comment", "verifiedPurchase", "visible", "createdAt"]
+    },
+    "Payout": {
+      "title": "Payout",
+      "description": "Artist payout request with masked bank/UPI reference and admin approval status.",
+      "type": "object",
+      "properties": {
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "methodLabel": { "type": "string" },
+        "accountReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "COMPLETED", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["artistId", "artistName", "amountInr", "methodLabel", "accountReference", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification record mirroring FCM events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User, artwork, or review abuse report handled by admins.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["USER", "ARTIST", "ARTWORK", "REVIEW", "ORDER"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Refund": {
+      "title": "Refund",
+      "description": "Refund request tied to an order and verified server-side.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "artistId": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "APPROVED", "PROCESSED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "clientId", "artistId", "amountInr", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon configured by platform admins.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountPct": { "type": "integer" },
+        "maxDiscountInr": { "type": "integer" },
+        "minSubtotalInr": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPct", "maxDiscountInr", "minSubtotalInr", "active", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration such as commission percentage and currency.",
+      "type": "object",
+      "properties": {
+        "platformCommissionPct": { "type": "integer" },
+        "currencyCode": { "type": "string" },
+        "taxPct": { "type": "integer" },
+        "courierProviderConfigured": { "type": "boolean" },
+        "razorpayConfigured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformCommissionPct", "currencyCode", "taxPct", "courierProviderConfigured", "razorpayConfigured", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/User" }, "description": "User accounts and roles" },
+    "/artists/{artistId}": { "schema": { "$ref": "#/entities/Artist" }, "description": "Artist studio profiles" },
+    "/clients/{clientId}": { "schema": { "$ref": "#/entities/Client" }, "description": "Private client profiles" },
+    "/artworks/{artworkId}": { "schema": { "$ref": "#/entities/Artwork" }, "description": "Original physical artwork listings" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Art categories" },
+    "/portfolios/{itemId}": { "schema": { "$ref": "#/entities/PortfolioItem" }, "description": "Artist portfolio showcase items" },
+    "/wishlist/{itemId}": { "schema": { "$ref": "#/entities/WishlistItem" }, "description": "Client wishlists" },
+    "/cart/{itemId}": { "schema": { "$ref": "#/entities/CartItem" }, "description": "Client shopping carts" },
+    "/addresses/{addressId}": { "schema": { "$ref": "#/entities/Address" }, "description": "Private delivery addresses" },
+    "/commission_requests/{requestId}": { "schema": { "$ref": "#/entities/CommissionRequest" }, "description": "Custom artwork commissions" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Physical artwork & commission orders" },
+    "/order_items/{itemId}": { "schema": { "$ref": "#/entities/OrderItem" }, "description": "Order line items" },
+    "/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Order-specific private chat" },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/Payment" }, "description": "Server-verified Razorpay payments" },
+    "/transactions/{transactionId}": { "schema": { "$ref": "#/entities/Transaction" }, "description": "Immutable financial ledger" },
+    "/shipping/{shippingId}": { "schema": { "$ref": "#/entities/Shipping" }, "description": "Courier shipping & tracking" },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Verified purchase reviews" },
+    "/payouts/{payoutId}": { "schema": { "$ref": "#/entities/Payout" }, "description": "Artist payout requests" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User notifications" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Abuse/dispute reports" },
+    "/refunds/{refundId}": { "schema": { "$ref": "#/entities/Refund" }, "description": "Order refund requests" },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Admin-managed discount coupons" },
+    "/app_settings/{settingId}": { "schema": { "$ref": "#/entities/AppSettings" }, "description": "Global marketplace settings" }
+  }
+}

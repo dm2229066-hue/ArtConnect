@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">ArtConnect</string>
+    <string name="brand_tagline">Original Physical Artwork &amp; Bespoke Commissions</string>
+    <string name="brand_market_note">Curated for collectors &amp; artists across India · INR (₹)</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="role_selection_title">Choose Your Studio Role</string>
+    <string name="role_client_title">Collector / Client</string>
+    <string name="role_client_desc">Acquire original physical paintings, request custom portraits, and track insured courier deliveries.</string>
+    <string name="role_artist_title">Fine Artist</string>
+    <string name="role_artist_desc">Exhibit original work, accept custom commissions, ship across India, and keep 90% of artwork earnings.</string>
+    <string name="explore_artwork">Explore Artwork</string>
+    <string name="request_custom_art">Request Custom Art</string>
+    <string name="commission_transparency_note">Platform commission is a transparent 10% on artwork subtotal only. Shipping and taxes are never charged commission.</string>
+    <string name="physical_artwork_only">Physical original artwork shipped via courier with protective packaging.</string>
+    <string name="payment_gateway_notice">Razorpay Checkout requires server-side order creation and signature verification Cloud Functions. Orders stay in Payment Pending until verified by the backend.</string>
+    <string name="courier_notice">Shiprocket API credentials are configured server-side. Until enabled, artists manage dispatch receipts and tracking IDs through the manual courier workflow.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_black">#FF0B0B0D</color>
+    <color name="dark_charcoal">#FF17171B</color>
+    <color name="luxury_gold">#FFD4AF37</color>
+    <color name="soft_ivory">#FFF5F2EA</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
